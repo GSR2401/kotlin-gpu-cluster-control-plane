@@ -1,0 +1,13 @@
+services:
+  gpu-control-plane:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      SEED_DEMO_DATA: "true"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
